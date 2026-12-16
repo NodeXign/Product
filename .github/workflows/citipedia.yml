@@ -1,0 +1,23 @@
+name: CITIPEDIA checks
+on:
+  push:
+    paths: ['citipedia-street-reimaginer/**', '.github/workflows/citipedia.yml']
+  pull_request:
+    paths: ['citipedia-street-reimaginer/**', '.github/workflows/citipedia.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: citipedia-street-reimaginer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: citipedia-street-reimaginer/package-lock.json
+      - run: npm ci --ignore-scripts
+      - run: npm test
