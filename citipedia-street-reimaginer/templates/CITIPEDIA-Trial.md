@@ -6,9 +6,9 @@
 
 公开入口与演示：{{SITE_ORIGIN}}
 
-插件名称：**CITIPEDIA 街道焕新**。无需部署 Vercel。
+插件名称：**CITIPEDIA 街道焕新**。
 安装包：{{SITE_ORIGIN}}/trial/CITIPEDIA-Plugin.zip
-安装导航：{{SITE_ORIGIN}}/install.html#level-2
+安装导航：{{SITE_ORIGIN}}/install.html#connect
 
 **只返回提示词时：在同一对话点击「＋ → Create image（创建图片）」，再发送「按上面的方案编辑我上传的原图，直接生成图片」。此两步流程已实际出图验证；安装本身不会自动开启图片工具。**
 
@@ -16,7 +16,7 @@
 实际测试结果：{{SITE_ORIGIN}}/samples/campus-B-generated.png
 可选图标：{{SITE_ORIGIN}}/assets/citipedia-icon.png
 
-## Level 1 · 单次使用：上传 Markdown 并提出要求
+## 轻量启动：上传 Markdown 并提出要求
 
 1. 在自己的 ChatGPT 新建普通对话。
 2. 上传本 Markdown 文件和一张你拍摄或获准改编的街景照片。
@@ -28,7 +28,7 @@
 
 这是可分享的对话工作流，不是已安装的公开插件。无需创建开发者账号、填写 API Key 或使用发布者的账号。图片生成使用接收者自己的 ChatGPT 功能与额度；文件不能开启原本不可用的工具。不能上传 Markdown 时，可把本文件文字粘贴到对话，再单独上传照片。
 
-## Level 2 · 安装自己的 ChatGPT Plugin，长期使用
+## 想长期使用？安装 ChatGPT 插件
 
 1. 下载 {{SITE_ORIGIN}}/trial/CITIPEDIA-Plugin.zip ，此安装包不用解压。
 2. 打开 https://chatgpt.com/plugins ，选择 Add／＋ → Upload plugin archive。
@@ -36,9 +36,9 @@
 4. 点击 Try in chat，或输入 @ 选择插件；上传原图并要求生成指定方案。
 5. 若只有文字，在同一对话点击 ＋ → Create image，再要求按上面的方案编辑原图。
 
-网页按钮可以导航，不能替你确认安装。安装包不含账号绑定、外部服务器或 API Key。入口和图片额度受个人账号、地区及工作区权限限制。没有上传插件入口时使用 Level 1。此下载包不等于已通过公共目录审核。当前 ChatGPT 详情页可能仍显示默认图标，包内原 Logo 保留；显示问题尚未解决。
+网页按钮可以导航，不能替你确认安装。安装包不含账号绑定、外部服务器或 API Key。入口和图片额度受个人账号、地区及工作区权限限制。没有上传插件入口时使用上面的轻量启动。此下载包不等于已通过公共目录审核。当前 ChatGPT 详情页可能仍显示默认图标，包内原 Logo 保留；显示问题尚未解决。
 
-已经连接旧的云端工具也可以继续使用 {{SITE_ORIGIN}}/mcp，但它只返回提示词；仍需图片模式完成出图。朋友无需 Vercel 或 GitHub 账号。
+已经连接旧的云端工具也可以继续使用 {{SITE_ORIGIN}}/mcp，但它只返回提示词；仍需图片模式完成出图。
 
 开发者源码：https://github.com/NodeXign/Product/tree/main/citipedia-street-reimaginer
 源码 ZIP：{{SITE_ORIGIN}}/trial/CITIPEDIA-MCP-Source.zip
