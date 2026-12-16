@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ctpdl-plugin",
+  "version": "1.1.1",
+  "description": "Edit an uploaded street photo into a cycling-friendly planning concept using the host's own image tool.",
+  "author": {
+    "name": "一览众山小 CITIPEDIA"
+  },
+  "homepage": "https://citipedia-street-reimaginer.vercel.app",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "CITIPEDIA 街道焕新",
+        "shortDescription": "街景焕新 · 图片编辑工作流",
+        "longDescription": "上传街景，选择 A–D 方案，并使用自己 ChatGPT 的创建图片功能生成概念图。仅含技能，无需服务器、API Key 或 Vercel 账号。若当前会话没有图片工具，请选择＋→Create image 后继续。",
+        "developerName": "一览众山小 CITIPEDIA",
+        "category": "Creativity",
+        "websiteURL": "https://citipedia-street-reimaginer.vercel.app",
+        "logo": "assets/icon.png",
+        "composerIcon": "assets/icon.png",
+        "brandColor": "#356546",
+        "defaultPrompt": "以我上传的原始街景为底图，生成 B 保护型骑行道概念图，保留建筑、树木、视角和必要通道。请实际编辑图片。"
+      }
+    }
+  }
+}

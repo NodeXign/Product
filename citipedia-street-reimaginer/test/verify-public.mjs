@@ -22,7 +22,7 @@ try{
   assert(call.structuredContent.prompts.every(p=>p.prompt.includes('existing bus route')));
   results.push('Public four-option tool call and bus constraint passed');
   const data=await client.callTool({name:'get_trial_materials',arguments:{}});
-  for(const key of ['homepage','guide','zip','demo','sample_image','logo']){
+  for(const key of ['homepage','guide','zip','demo','sample_image','logo','plugin_archive','installation','campus_sample','campus_result']){
     assert.equal(new URL(data.structuredContent[key]).origin,origin,`Canonical ${key} origin must match production`);
     const res=await fetch(data.structuredContent[key]);
     assert.equal(res.status,200,key);

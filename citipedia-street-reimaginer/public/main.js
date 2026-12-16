@@ -1,4 +1,5 @@
-document.getElementById('endpoint').textContent=location.origin+'/mcp';
+const endpoint=document.getElementById('endpoint');
+if(endpoint)endpoint.textContent=location.origin+'/mcp';
 for(const button of document.querySelectorAll('[data-copy]'))button.addEventListener('click',async()=>{
   const text=document.getElementById(button.dataset.copy).textContent;
   const status=document.getElementById('status');
