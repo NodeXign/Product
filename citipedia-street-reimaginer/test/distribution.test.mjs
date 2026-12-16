@@ -16,11 +16,33 @@ test('downloaded source is independently buildable and does not contain credenti
   assert.doesNotMatch(strFromU8(trial['CITIPEDIA-Trial.md']),/朋友试用版|\{\{SITE_ORIGIN\}\}/);
 });
 
-test('homepage and guide deploy buttons select only the public CITIPEDIA subdirectory',async()=>{
+test('homepage and guide lead to ChatGPT installation and explicit image mode, not Vercel',async()=>{
   for(const file of ['index.html','install.html']){
     const html=await readFile(new URL('../public/'+file,import.meta.url),'utf8');
-    const hrefs=[...html.matchAll(/href="(https:\/\/vercel\.com\/new\/clone\?[^"\s]+)"/g)];
-    assert(hrefs.length>0,file);
-    for(const [,href] of hrefs){const url=new URL(href.replaceAll('&amp;','&'));assert.equal(url.searchParams.get('repository-url'),'https://github.com/NodeXign/Product/tree/main/citipedia-street-reimaginer');assert.equal(url.searchParams.get('repository-name'),'citipedia-street-reimaginer');}
+    assert.match(html,/href="https:\/\/chatgpt.com\/plugins"/);
+    assert.match(html,/Upload plugin archive/);
+    assert.match(html,/Create image/);
+    assert.match(html,/\/trial\/CITIPEDIA-Plugin.zip/);
+    assert.doesNotMatch(html,/vercel.com\/new\/clone/);
   }
+});
+
+test('portable plugin includes complete workflow and original icon without private account dependencies',async()=>{
+  const archive=unzipSync(await readFile(new URL('../public/trial/CITIPEDIA-Plugin.zip',import.meta.url)));
+  const manifest=JSON.parse(strFromU8(archive['plugin.json']));
+  assert.equal(manifest.$schema,'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json');
+  assert.equal(manifest.name,'ctpdl-plugin');
+  const ui=manifest.extensions['com.openai'].interface;
+  assert.equal(ui.displayName,'CITIPEDIA 街道焕新');
+  assert(ui.shortDescription.length<=30);
+  assert.equal(ui.category,'Creativity');
+  assert.deepEqual(archive['assets/icon.png'],new Uint8Array(await readFile(new URL('../public/assets/citipedia-icon.png',import.meta.url))));
+  assert.match(strFromU8(archive['skills/reimagine-street/SKILL.md']),/Create image/);
+  assert(!archive['.app.json']);
+  assert(!archive['mcp.json']);
+  assert(Object.keys(archive).every(name=>!name.includes('..')&&!name.startsWith('/')));
+  const trial=unzipSync(await readFile(new URL('../public/trial/CITIPEDIA-Trial.zip',import.meta.url)));
+  assert(trial['samples/campus-original.png']);
+  assert(trial['samples/campus-B-generated.png']);
+  assert(trial['CITIPEDIA-Plugin.zip']);
 });

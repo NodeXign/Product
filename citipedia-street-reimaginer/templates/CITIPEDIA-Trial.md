@@ -1,14 +1,20 @@
 # CITIPEDIA 街道焕新 · 试用版
 
-一览众山小CITIPEDIA · v0.1 · 2026-12-16
+一览众山小CITIPEDIA · v1.1 · 2026-12-16
 
 把一张街景照片，变成可以讨论的骑行友好绿色街道概念。
 
 公开入口与演示：{{SITE_ORIGIN}}
 
-也可以在 ChatGPT 的 Plugins → Add → Add custom MCP server 中添加 `{{SITE_ORIGIN}}/mcp`，认证选择 No authentication。名称填写 CITIPEDIA 街道焕新 MCP，连接后在对话里选中它。没有此入口的账号直接按下面的 Markdown 方法使用。
+插件名称：**CITIPEDIA 街道焕新**。无需部署 Vercel。
+安装包：{{SITE_ORIGIN}}/trial/CITIPEDIA-Plugin.zip
+安装导航：{{SITE_ORIGIN}}/install.html#level-2
 
-可选图标（PNG，小于 10 KB）：{{SITE_ORIGIN}}/assets/citipedia-icon.png
+**只返回提示词时：在同一对话点击「＋ → Create image（创建图片）」，再发送「按上面的方案编辑我上传的原图，直接生成图片」。此两步流程已实际出图验证；安装本身不会自动开启图片工具。**
+
+测试原图：{{SITE_ORIGIN}}/samples/campus-original.png
+实际测试结果：{{SITE_ORIGIN}}/samples/campus-B-generated.png
+可选图标：{{SITE_ORIGIN}}/assets/citipedia-icon.png
 
 ## Level 1 · 单次使用：上传 Markdown 并提出要求
 
@@ -22,42 +28,20 @@
 
 这是可分享的对话工作流，不是已安装的公开插件。无需创建开发者账号、填写 API Key 或使用发布者的账号。图片生成使用接收者自己的 ChatGPT 功能与额度；文件不能开启原本不可用的工具。不能上传 Markdown 时，可把本文件文字粘贴到对话，再单独上传照片。
 
-## Level 2 · 创建自己的 ChatGPT 插件，长期使用
+## Level 2 · 安装自己的 ChatGPT Plugin，长期使用
 
-不必自己部署 Vercel，直接连接已经运行的 CITIPEDIA 服务：
+1. 下载 {{SITE_ORIGIN}}/trial/CITIPEDIA-Plugin.zip ，此安装包不用解压。
+2. 打开 https://chatgpt.com/plugins ，选择 Add／＋ → Upload plugin archive。
+3. 上传安装包，按页面提示确认创建／安装。名称是 CITIPEDIA 街道焕新，含绿色 Logo 和 reimagine-street 技能。
+4. 点击 Try in chat，或输入 @ 选择插件；上传原图并要求生成指定方案。
+5. 若只有文字，在同一对话点击 ＋ → Create image，再要求按上面的方案编辑原图。
 
-1. 打开 https://chatgpt.com/plugins ，选择 Add／＋ → Add custom MCP server。
-2. Name 填 `CITIPEDIA 街道焕新 MCP`。需要图标时，下载上方 PNG，通过 Choose icon 上传。
-3. Server URL 填 `{{SITE_ORIGIN}}/mcp`；Authentication 选 `No authentication`。
-4. 阅读信任提示，确认后勾选 `I understand and want to continue`，选择 `Create as a plugin`，然后 `Connect`。
-5. 点击 `Try in chat`；以后在对话输入 `@` 选择 CITIPEDIA，上传街景并提出要求。例如：“请使用 CITIPEDIA 的 build_street_edit_prompt 获取 B 方案，再以我上传的图生成保护型骑行道概念，保留公交和出入口。”
+网页按钮可以导航，不能替你确认安装。安装包不含账号绑定、外部服务器或 API Key。入口和图片额度受个人账号、地区及工作区权限限制。没有上传插件入口时使用 Level 1。此下载包不等于已通过公共目录审核。当前 ChatGPT 详情页可能仍显示默认图标，包内原 Logo 保留；显示问题尚未解决。
 
-这个入口属于你的账号，连接的是公共服务。没有自定义 MCP 入口时，继续用 Level 1；账号和工作区权限可能限制安装。连接器提供流程与提示词，实际出图仍由你的 ChatGPT 完成。
+已经连接旧的云端工具也可以继续使用 {{SITE_ORIGIN}}/mcp，但它只返回提示词；仍需图片模式完成出图。朋友无需 Vercel 或 GitHub 账号。
 
-### 需要自己的独立后端时
-
-[Vercel 一键部署自己的版本](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FNodeXign%2FProduct%2Ftree%2Fmain%2Fcitipedia-street-reimaginer&project-name=citipedia-street-reimaginer&repository-name=citipedia-street-reimaginer)
-
-[GitHub 公开源码](https://github.com/NodeXign/Product/tree/main/citipedia-street-reimaginer)
-
-点击一键部署后，登录自己的 Vercel，选择自己的 Git 账号、新仓库名并确认部署。按钮选用 CITIPEDIA 子目录，无需图片 API Key。部署成功后使用自己的正式域名与 /mcp。
-
-完整安装与独立部署指南：{{SITE_ORIGIN}}/install.html
-
-可部署源码：{{SITE_ORIGIN}}/trial/CITIPEDIA-MCP-Source.zip
-
-解压源码，在包含 package.json 的文件夹中，安装 Node.js 22 后运行：
-
-```sh
-npm ci --ignore-scripts
-npm test
-npx vercel login
-npx vercel --prod
-```
-
-按终端导航登录自己的 Vercel 并创建项目。得到正式网址后，将 MCP 地址改为 `https://你的正式域名/mcp`。不需要图片 API Key；托管额度与费用由自己的云平台方案决定。修改品牌、联系信息和原站链接后再对外分享。
-
-也可以将代码放入自己的 GitHub 仓库，再通过 Vercel 的 New Project → Import 导入。GitHub 保存代码，Vercel 运行 MCP。公开模板已在 NodeXign/Product/citipedia-street-reimaginer，一键部署入口见上方。手动导入整个 Product 仓库时，将 Root Directory 设为 citipedia-street-reimaginer。添加到 ChatGPT 仍需本人确认信任。
+开发者源码：https://github.com/NodeXign/Product/tree/main/citipedia-street-reimaginer
+源码 ZIP：{{SITE_ORIGIN}}/trial/CITIPEDIA-MCP-Source.zip
 
 ## 给接收者的 ChatGPT：用户要求采用本流程后执行
 
@@ -65,7 +49,7 @@ npx vercel --prod
 
 ### 1. 读取底图
 
-- 有可用街景照片就直接查看。没有图时，只请用户上传一张照片；地址、地图链接或地名不能当作已获取街景。本版不自动抓取 Google Street View。
+- 有可用街景照片就直接查看。不得搜索其他街景冒充用户原图，也不得将参考图片当作本次生成结果。没有图时，只请用户上传一张照片；地址、地图链接或地名不能当作已获取街景。本版不自动抓取 Google Street View。
 - 若用户上传多图但角色不明，先问哪张是底图。保留原图，不重画“改造前”。
 - 用最多三条短句描述可见现状。不能从单张图片编造精确宽度、车流、产权、管线或事故数据。
 - 采用用户已给约束：当地行车方向、公交、配送、应急通行、无障碍步行、重要树木、建筑和商铺入口。只有影响方案成立的未知信息才提一个简短问题。
@@ -96,7 +80,7 @@ npx vercel --prod
 - C：从原硬化地面中重新分配树荫和种植缓冲空间，保持骑行与步行连续，树木不挡通行或视线；如需调整交通组织，明确写出假设。
 - D：以步行、骑行和停留为优先，明确减少一般车辆通行的假设，保留必要服务通道；不能把图面上的通道当作已通过消防或应急核验。
 
-若无法调用图片工具：明确写“当前未生成图片”，给出完整提示词和约束清单。不要伪造图片、下载链接或成功状态，也不要改用需要发布者付费的外部 API。
+若无法调用图片工具：明确写“当前未生成图片”，给出完整提示词，并让用户在同一对话选择「＋ → Create image」后发送生成要求。如果按钮不可用，再打开普通对话或 Images，重新上传同一原图与提示词。不要伪造图片、下载链接或成功状态，也不要改用需要发布者付费的外部 API。
 
 ### 4. 检查与迭代
 
@@ -148,3 +132,7 @@ https://www.rednote.com/user/profile/5b31bc5e6b58b764b550c239
 平台功能参考（2026-12-16 核对）：
 - 文件上传：https://help.openai.com/en/articles/8555545-uploading-files-audio-and-videos-to-chatgpt
 - 图片编辑：https://help.openai.com/en/articles/11084440-images-in-chatgpt
+
+## 校园底图测试
+
+{{SITE_ORIGIN}}/samples/ 提供发布者上传的校园测试图与实际 AI 编辑结果，可下载重复试用。该底图未重新生成，来源和地点未独立核验；与 /demo/ 的合成场景不同。模型对树木、立面和尺度可能有偏差，方向箭头为待核验假设。

@@ -30,6 +30,8 @@ test('MCP client can initialize, discover tools and use constrained street workf
     assert.equal(unknown.isError,true);
     const links=await client.callTool({name:'get_trial_materials',arguments:{}});
     assert.match(links.structuredContent.provenance,/fictional/);
+    assert.equal(new URL(links.structuredContent.plugin_archive).pathname,'/trial/CITIPEDIA-Plugin.zip');
+    for(const key of ['plugin_archive','installation','campus_sample','campus_result'])assert.equal((await fetch(origin+new URL(links.structuredContent[key]).pathname)).status,200,key);
     assert.match(links.structuredContent.guide,/CITIPEDIA-Trial.md$/);
     const malformed=await fetch(origin+'/mcp',{method:'POST',headers:{'Content-Type':'application/json'},body:'{'});
     assert.equal(malformed.status,400);
