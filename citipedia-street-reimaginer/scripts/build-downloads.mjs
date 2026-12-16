@@ -21,7 +21,16 @@ for(const name of ['demo/index.html','demo/before-synthetic.png','demo/A-quick-b
 await writeFile(path.join(trialDir,'CITIPEDIA-Trial.zip'),zipSync(trial,{level:6}));
 
 const source={};
-for(const name of ['package.json','package-lock.json','vercel.json','.gitignore','.vercelignore','README.md','dev-server.mjs'])source[name]=new Uint8Array(await readFile(path.join(root,name)));
+for(const name of ['package.json','package-lock.json','vercel.json','README.md','dev-server.mjs'])source[name]=new Uint8Array(await readFile(path.join(root,name)));
+// Vercel CLI may omit ignore files from the uploaded build context.
+const ignoreDefaults={
+  '.gitignore':'node_modules/\n.vercel/\n.env*\nartifacts/\npublic/trial/*.zip\npublic/trial/CITIPEDIA-Trial.md\n',
+  '.vercelignore':'node_modules\n.git\n.vercel\n.env*\nartifacts\nSTATE.md\nQA.md\n'
+};
+for(const [name,fallback] of Object.entries(ignoreDefaults)){
+  try{source[name]=new Uint8Array(await readFile(path.join(root,name)));}
+  catch(error){if(error.code!=='ENOENT')throw error;source[name]=strToU8(fallback);}
+}
 async function collect(dir){
   for(const entry of await readdir(path.join(root,dir),{withFileTypes:true})){
     const relative=dir+'/'+entry.name;
